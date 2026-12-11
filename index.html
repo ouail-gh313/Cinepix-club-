@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CINEPIX CLUB — نادي التصوير والمونتاج | UNIPRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cine-abyss: #050b1c;
+      --cine-navy: #0b193d;
+      --cine-cobalt: #1644a8;
+      --cine-electric: #0ea5e9;
+      --cine-cyan: #38bdf8;
+      --cine-ice: #e0f2fe;
+      --cine-surface: #f2f6fc;
+      --cine-card: #ffffff;
+      --cine-border: #d7e3f4;
+      --cine-ink: #081024;
+      --cine-muted: #495878;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --shadow-card: 0 12px 30px rgba(5, 11, 28, 0.08);
+      --shadow-elevated: 0 22px 54px rgba(5, 11, 28, 0.18);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition: all 0.3s var(--ease);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cine-surface);
+      color: var(--cine-ink);
+      line-height: 1.72;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.11) 0%, transparent 38%),
+        radial-gradient(circle at 88% 20%, rgba(22, 68, 168, 0.1) 0%, transparent 40%);
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(5, 11, 28, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 22px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--cine-cyan);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
+    }
+
+    .nav-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.14rem;
+      letter-spacing: 0.7px;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--cine-cyan);
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-menu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: var(--transition);
+    }
+
+    .nav-menu a:hover {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cine-cyan);
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--cine-cyan), var(--cine-cobalt));
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(56, 189, 248, 0.24) 0%, transparent 44%),
+        radial-gradient(circle at 15% 84%, rgba(22, 68, 168, 0.36) 0%, transparent 46%),
+        linear-gradient(135deg, var(--cine-abyss) 0%, var(--cine-navy) 58%, #0f2c6e 100%);
+      color: #ffffff;
+      padding: 74px 0 82px;
+      overflow: hidden;
+      border-bottom: 3px solid var(--cine-cyan);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .rec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(56, 189, 248, 0.13);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: var(--cine-cyan);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cine-cyan);
+      animation: pulseCine 1.8s infinite;
+    }
+
+    @keyframes pulseCine {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75); }
+      70% { box-shadow: 0 0 0 11px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.4vw, 3.45rem);
+      font-weight: 900;
+      line-height: 1.16;
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--cine-cyan), #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.04rem;
+      color: rgba(255, 255, 255, 0.89);
+      max-width: 590px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .btn-cine {
+      background: linear-gradient(135deg, var(--cine-cyan), var(--cine-cobalt));
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.96rem;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.35);
+      transition: var(--transition);
+    }
+
+    .btn-cine:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-outline-ice {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-outline-ice:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--cine-cyan);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 550px;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 13px 12px;
+      text-align: center;
+    }
+
+    .metric-num {
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: var(--cine-cyan);
+      line-height: 1.2;
+    }
+
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.84);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* Emblem Showcase Card */
+    .emblem-stage {
+      background: var(--cine-card);
+      color: var(--cine-ink);
+      border: 2px solid var(--cine-electric);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.38);
+    }
+
+    .cine-logo-frame {
+      width: 178px;
+      height: 178px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--cine-electric);
+      box-shadow: 0 12px 28px rgba(22, 68, 168, 0.2);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .emblem-stage:hover .cine-logo-frame {
+      transform: scale(1.03);
+    }
+
+    .cine-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--cine-navy);
+      margin-bottom: 6px;
+    }
+
+    .stage-copy {
+      font-size: 0.9rem;
+      color: var(--cine-muted);
+      margin-bottom: 18px;
+    }
+
+    .cine-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cine-pills span {
+      background: var(--cine-ice);
+      border: 1px solid var(--cine-border);
+      color: var(--cine-navy);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 74px 0;
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      background: rgba(22, 68, 168, 0.1);
+      color: var(--cine-cobalt);
+      border: 1px solid rgba(22, 68, 168, 0.24);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 15px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.88rem, 3.3vw, 2.55rem);
+      font-weight: 900;
+      color: var(--cine-navy);
+      line-height: 1.24;
+      margin-bottom: 10px;
+    }
+
+    .sec-desc {
+      color: var(--cine-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .pillar-card {
+      background: var(--cine-card);
+      border: 1.5px solid var(--cine-border);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cine-cobalt), var(--cine-cyan));
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--cine-electric);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .pillar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--cine-navy), var(--cine-cobalt));
+      color: var(--cine-cyan);
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .pillar-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--cine-navy);
+      margin-bottom: 8px;
+    }
+
+    .pillar-desc {
+      font-size: 0.92rem;
+      color: var(--cine-muted);
+    }
+
+    /* Join Form */
+    .join-section {
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.05), rgba(22, 68, 168, 0.07));
+      border-top: 1px solid var(--cine-border);
+    }
+
+    .form-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--cine-card);
+      border: 2px solid var(--cine-cobalt);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--cine-navy);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #c6d7ee;
+      background: #ffffff;
+      color: var(--cine-ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--cine-electric);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 22px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: linear-gradient(135deg, var(--cine-navy), var(--cine-cobalt));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(22, 68, 168, 0.34);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: #f0f9ff;
+      border: 1.5px solid var(--cine-electric);
+      color: var(--cine-navy);
+    }
+
+    .status-msg.err {
+      display: block;
+      background: #fef2f2;
+      border: 1.5px solid #dc2626;
+      color: #991b1b;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--cine-abyss);
+      color: #ffffff;
+      border-top: 3px solid var(--cine-cyan);
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--cine-cyan);
+      margin-bottom: 6px;
+    }
+
+    .footer-copy {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav-menu {
+        display: none;
+      }
+      .metrics,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-card {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body dir="rtl">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="nav-logo-wrap">
+          <img id="navCinepixLogo" alt="CINEPIX Club Logo" />
+        </div>
+        <div>
+          <div class="brand-title">CINEPIX CLUB</div>
+          <div class="brand-sub" data-i18n="brandSub">نادي التصوير والمونتاج وصناعة الأفلام — UNIPRO</div>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-menu">
+          <a href="#pillars" data-i18n="navPillars">تخصصات الإنتاج</a>
+          <a href="#join" data-i18n="navJoin">انضم إلى CINEPIX</a>
+        </nav>
+
+        <div class="lang-pill">
+          <button type="button" id="btn-ar" class="lang-btn active" onclick="setLang('ar')">AR</button>
+          <button type="button" id="btn-fr" class="lang-btn" onclick="setLang('fr')">FR</button>
+          <button type="button" id="btn-en" class="lang-btn" onclick="setLang('en')">ENG</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="rec-pill">
+          <span class="rec-dot"></span>
+          <span data-i18n="heroBadge">أحد الأندية الخمسة التابعة للنادي السمعي البصري UNIPRO</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="heroTitle">
+          نوثّق اللحظة، نصنع المشهد، ونحوّل الرؤية إلى <span>قصة بصرية</span>
+        </h1>
+
+        <p class="hero-desc" data-i18n="heroDesc">
+          CINEPIX Club هو الوجهة الطلابية للتصوير الفوتوغرافي والسينمائي، الإخراج، المونتاج، وتوثيق كبرى الأحداث الجامعية بروح إبداعية عالية.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#join" class="btn-cine" data-i18n="ctaJoin">انضم إلى CINEPIX الآن</a>
+          <a href="#" id="backUniproBtn" class="btn-outline-ice" data-i18n="ctaBack">العودة إلى بوابة UNIPRO</a>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-num">PHOTO</div>
+            <div class="metric-lbl" data-i18n="m1">تصوير فوتوغرافي</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">FILM</div>
+            <div class="metric-lbl" data-i18n="m2">تصوير وإخراج</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">EDIT</div>
+            <div class="metric-lbl" data-i18n="m3">مونتاج وتلوين</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="emblem-stage">
+        <div class="cine-logo-frame">
+          <img id="heroCinepixLogo" alt="شعار نادي CINEPIX للتصوير والمونتاج" />
+        </div>
+        <div class="stage-title">CINEPIX CLUB</div>
+        <p class="stage-copy" data-i18n="stageCopy">
+          نلتقط تفاصيل الحياة الجامعية بعدسة واعية، ونصنع فيديوهات وتغطيات نابضة بالحركة والإيقاع البصري.
+        </p>
+        <div class="cine-pills">
+          <span>Photography</span>
+          <span>Cinematography</span>
+          <span>Video Editing</span>
+          <span>Event Coverage</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars -->
+  <section id="pillars" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker" data-i18n="pillarsKicker">خلف العدسة وأمام الشاشة</span>
+        <h2 class="sec-title" data-i18n="pillarsTitle">مجالات الإبداع في CINEPIX Club</h2>
+        <p class="sec-desc" data-i18n="pillarsDesc">
+          مسارات عملية تجمع بين حس التكوين البصري، دقة الكادر، وسرد القصة بالمونتاج.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card reveal">
+          <div class="pillar-num">01</div>
+          <h3 class="pillar-title" data-i18n="p1Title">التصوير الفوتوغرافي الاحترافي</h3>
+          <p class="pillar-desc" data-i18n="p1Desc">
+            توثيق اللحظات والوجوه والمناسبات الجامعية بزوايا مدروسة وإضاءة متوازنة.
+          </p>
+        </article>
+
+        <article class="pillar-card reveal">
+          <div class="pillar-num">02</div>
+          <h3 class="pillar-title" data-i18n="p2Title">تصوير الفيديو وصناعة الأفلام</h3>
+          <p class="pillar-desc" data-i18n="p2Desc">
+            إنتاج الأفلام القصيرة، الريبورتاجات، والمشاهد المتحركة ذات الطابع السينمائي.
+          </p>
+        </article>
+
+        <article class="pillar-card reveal">
+          <div class="pillar-num">03</div>
+          <h3 class="pillar-title" data-i18n="p3Title">المونتاج وتصحيح الألوان</h3>
+          <p class="pillar-desc" data-i18n="p3Desc">
+            بناء إيقاع المشاهد، هندسة الانتقالات، وضبط الألوان لإخراج عمل متكامل وجذاب.
+          </p>
+        </article>
+
+        <article class="pillar-card reveal">
+          <div class="pillar-num">04</div>
+          <h3 class="pillar-title" data-i18n="p4Title">التغطية الإعلامية للفعاليات</h3>
+          <p class="pillar-desc" data-i18n="p4Desc">
+            مواكبة الملتقيات والمسابقات والأنشطة الجامعية وتقديم تغطيات سريعة ومميزة.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Form -->
+  <section id="join" class="section join-section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker" data-i18n="joinKicker">أمسك الكاميرا وانطلق</span>
+        <h2 class="sec-title" data-i18n="joinTitle">استمارة الانضمام إلى CINEPIX Club</h2>
+        <p class="sec-desc" data-i18n="joinDesc">
+          سجّل بياناتك واختر التخصص الذي ترغب في إتقانه داخل CINEPIX.
+        </p>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="cinepixForm" onsubmit="submitCinepixForm(event)" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cName" data-i18n="fName">الاسم الكامل *</label>
+              <input type="text" id="cName" required placeholder="أدخل اسمك الكامل" />
+            </div>
+
+            <div class="field">
+              <label for="cContact" data-i18n="fContact">البريد الإلكتروني أو رقم الهاتف *</label>
+              <input type="text" id="cContact" required placeholder="example@email.com أو 05xxxxxxxx" />
+            </div>
+
+            <div class="field">
+              <label for="cDept" data-i18n="fDept">الكلية / التخصص *</label>
+              <input type="text" id="cDept" required placeholder="أدخل كليتك أو تخصصك" />
+            </div>
+
+            <div class="field">
+              <label for="cTrack" data-i18n="fTrack">التخصص المفضل في CINEPIX *</label>
+              <select id="cTrack" required>
+                <option value="Photography">التصوير الفوتوغرافي</option>
+                <option value="Filmmaking & Videography">تصوير الفيديو وصناعة الأفلام</option>
+                <option value="Video Editing & Color">المونتاج وتعديل الفيديو</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <button type="submit" id="cSubmit" class="submit-btn" data-i18n="fBtn">إرسال طلب الانضمام إلى CINEPIX</button>
+            </div>
+          </div>
+
+          <div id="cStatus" class="status-msg" role="alert"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">CINEPIX CLUB — نادي التصوير والمونتاج | UNIPRO</div>
+      <div class="footer-copy">© 2026 CINEPIX Club — UNIPRO Audiovisual Club</div>
+    </div>
+  </footer>
+
+  <script>
+    const WEB3FORMS_KEY = "cc914733-643a-446d-9854-2f060d01ac73";
+    const UNIPRO_MAIN_URL = "https://ouail-gh313.github.io/";
+
+    // ضع هنا مسار أو رابط صورة شعار CINEPIX (مثلاً "./cinepix-logo.jpg" بعد وضع الصورة بجانب index.html)
+    const CINEPIX_LOGO_SRC = "./cinepix-logo.jpg";
+
+    const fallbackSvgLogo = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        <circle cx="120" cy="120" r="116" fill="#ffffff" stroke="#0ea5e9" stroke-width="6"/>
+        <defs>
+          <linearGradient id="cineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="55%" stop-color="#1644a8"/>
+            <stop offset="100%" stop-color="#0b193d"/>
+          </linearGradient>
+        </defs>
+        <circle cx="120" cy="115" r="56" fill="none" stroke="url(#cineGrad)" stroke-width="16"/>
+        <polygon points="106,92 146,115 106,138" fill="url(#cineGrad)"/>
+        <rect x="172" y="72" width="14" height="14" rx="2" fill="#0ea5e9"/>
+        <rect x="190" y="92" width="11" height="11" rx="2" fill="#1644a8"/>
+        <text x="120" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" letter-spacing="2" fill="#0b193d">CINEPIX</text>
+      </svg>
+    `);
+
+    ["navCinepixLogo", "heroCinepixLogo"].forEach((id) => {
+      const img = document.getElementById(id);
+      if (!img) return;
+      img.src = CINEPIX_LOGO_SRC;
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = fallbackSvgLogo;
+      };
+    });
+
+    const backBtn = document.getElementById("backUniproBtn");
+    if (backBtn) backBtn.href = UNIPRO_MAIN_URL;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    const i18n = {
+      ar: {
+        dir: "rtl", lang: "ar",
+        brandSub: "نادي التصوير والمونتاج وصناعة الأفلام — UNIPRO",
+        navPillars: "تخصصات الإنتاج", navJoin: "انضم إلى CINEPIX",
+        heroBadge: "أحد الأندية الخمسة التابعة للنادي السمعي البصري UNIPRO",
+        heroTitle: "نوثّق اللحظة، نصنع المشهد، ونحوّل الرؤية إلى <span>قصة بصرية</span>",
+        heroDesc: "CINEPIX Club هو الوجهة الطلابية للتصوير الفوتوغرافي والسينمائي، الإخراج، المونتاج، وتوثيق كبرى الأحداث الجامعية بروح إبداعية عالية.",
+        ctaJoin: "انضم إلى CINEPIX الآن", ctaBack: "العودة إلى بوابة UNIPRO",
+        m1: "تصوير فوتوغرافي", m2: "تصوير وإخراج", m3: "مونتاج وتلوين",
+        stageCopy: "نلتقط تفاصيل الحياة الجامعية بعدسة واعية، ونصنع فيديوهات وتغطيات نابضة بالحركة والإيقاع البصري.",
+        pillarsKicker: "خلف العدسة وأمام الشاشة", pillarsTitle: "مجالات الإبداع في CINEPIX Club",
+        pillarsDesc: "مسارات عملية تجمع بين حس التكوين البصري، دقة الكادر، وسرد القصة بالمونتاج.",
+        p1Title: "التصوير الفوتوغرافي الاحترافي", p1Desc: "توثيق اللحظات والوجوه والمناسبات الجامعية بزوايا مدروسة وإضاءة متوازنة.",
+        p2Title: "تصوير الفيديو وصناعة الأفلام", p2Desc: "إنتاج الأفلام القصيرة، الريبورتاجات، والمشاهد المتحركة ذات الطابع السينمائي.",
+        p3Title: "المونتاج وتصحيح الألوان", p3Desc: "بناء إيقاع المشاهد، هندسة الانتقالات، وضبط الألوان لإخراج عمل متكامل وجذاب.",
+        p4Title: "التغطية الإعلامية للفعاليات", p4Desc: "مواكبة الملتقيات والمسابقات والأنشطة الجامعية وتقديم تغطيات سريعة ومميزة.",
+        joinKicker: "أمسك الكاميرا وانطلق", joinTitle: "استمارة الانضمام إلى CINEPIX Club",
+        joinDesc: "سجّل بياناتك واختر التخصص الذي ترغب في إتقانه داخل CINEPIX.",
+        fName: "الاسم الكامل *", fContact: "البريد الإلكتروني أو رقم الهاتف *",
+        fDept: "الكلية / التخصص *", fTrack: "التخصص المفضل في CINEPIX *",
+        fBtn: "إرسال طلب الانضمام إلى CINEPIX",
+        okMsg: "تم إرسال طلبك للانضمام إلى CINEPIX Club بنجاح! سنتواصل معك قريباً.",
+        errMsg: "تعذر إرسال الطلب حالياً. تحقق من الاتصال وحاول مجدداً.",
+        reqMsg: "يرجى ملء جميع الحقول المطلوبة."
+      },
+      fr: {
+        dir: "ltr", lang: "fr",
+        brandSub: "Club Photo, Montage & Cinéma — UNIPRO",
+        navPillars: "Pôles CINEPIX", navJoin: "Rejoindre CINEPIX",
+        heroBadge: "L'UN DES CINQ CLUBS AFFILIÉS AU CLUB AUDIOVISUEL UNIPRO",
+        heroTitle: "Capturer l'instant, composer le cadre et créer <span>l'image vivante</span>",
+        heroDesc: "CINEPIX Club réunit les passionnés de photographie, tournage, réalisation et montage pour couvrir et sublimer la vie universitaire.",
+        ctaJoin: "Rejoindre CINEPIX", ctaBack: "Retour au Portail UNIPRO",
+        m1: "Photographie", m2: "Tournage & Vidéo", m3: "Montage & Étalonnage",
+        stageCopy: "Des regards attentifs et des montages dynamiques pour immortaliser les grands moments du campus.",
+        pillarsKicker: "DERRIÈRE L'OBJECTIF", pillarsTitle: "Pôles de Création chez CINEPIX",
+        pillarsDesc: "Des ateliers pratiques centrés sur le cadrage, la narration visuelle et le montage.",
+        p1Title: "Photographie", p1Desc: "Immortaliser les événements, portraits et temps forts avec un sens aigu du cadre.",
+        p2Title: "Tournage & Réalisation", p2Desc: "Réalisation de courts formats, reportages et séquences vidéo dynamiques.",
+        p3Title: "Montage & Couleur", p3Desc: "Rythme, transitions et étalonnage pour donner vie au récit visuel.",
+        p4Title: "Couverture d'Événements", p4Desc: "Suivi médiatique des conférences, compétitions et initiatives étudiantes.",
+        joinKicker: "PRENEZ LA CAMÉRA", joinTitle: "Formulaire d'Adhésion — CINEPIX Club",
+        joinDesc: "Remplissez vos informations et choisissez votre spécialité au sein de CINEPIX.",
+        fName: "Nom complet *", fContact: "Email ou Téléphone *",
+        fDept: "Faculté / Spécialité *", fTrack: "Spécialité souhaitée *",
+        fBtn: "Envoyer ma Candidature à CINEPIX",
+        okMsg: "Votre demande pour CINEPIX Club a bien été envoyée !",
+        errMsg: "Erreur d'envoi. Veuillez réessayer.",
+        reqMsg: "Veuillez remplir tous les champs obligatoires."
+      },
+      en: {
+        dir: "ltr", lang: "en",
+        brandSub: "Photography, Editing & Filmmaking Club — UNIPRO",
+        navPillars: "CINEPIX Tracks", navJoin: "Join CINEPIX",
+        heroBadge: "ONE OF FIVE STUDENT CLUBS UNDER UNIPRO AUDIOVISUAL CLUB",
+        heroTitle: "Capture the Moment, Frame the Scene, Craft <span>Visual Stories</span>",
+        heroDesc: "CINEPIX Club brings together student photographers, videographers, and editors to document and elevate campus life.",
+        ctaJoin: "Join CINEPIX Now", ctaBack: "Back to UNIPRO Portal",
+        m1: "Photography", m2: "Filmmaking", m3: "Video Editing",
+        stageCopy: "Sharp framing and energetic edits turning campus moments into lasting visual stories.",
+        pillarsKicker: "BEHIND THE LENS", pillarsTitle: "What We Do at CINEPIX Club",
+        pillarsDesc: "Hands-on tracks focused on visual framing, storytelling, and crisp editing.",
+        p1Title: "Photography", p1Desc: "Capturing campus events, moments, and scenes with clean composition.",
+        p2Title: "Videography & Filmmaking", p2Desc: "Shooting short films, campus features, and dynamic video pieces.",
+        p3Title: "Editing & Color", p3Desc: "Pacing, transitions, and color grading that bring footage to life.",
+        p4Title: "Event Coverage", p4Desc: "Covering seminars, contests, and student initiatives with energy.",
+        joinKicker: "ROLL CAMERA", joinTitle: "CINEPIX Club Membership Form",
+        joinDesc: "Fill in your details and choose the track you want to pursue in CINEPIX.",
+        fName: "Full Name *", fContact: "Email or Phone *",
+        fDept: "Faculty / Major *", fTrack: "Preferred Track *",
+        fBtn: "Submit Application to CINEPIX",
+        okMsg: "Your CINEPIX Club application has been sent! We will reach out soon.",
+        errMsg: "Submission failed. Please check your connection and try again.",
+        reqMsg: "Please fill in all required fields."
+      }
+    };
+
+    let currentLang = "ar";
+
+    function setLang(l) {
+      currentLang = l;
+      const d = i18n[l];
+      document.body.setAttribute("dir", d.dir);
+      document.documentElement.setAttribute("lang", d.lang);
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("btn-" + l).classList.add("active");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.innerHTML = d[k];
+      });
+    }
+
+    async function submitCinepixForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById("cSubmit");
+      const status = document.getElementById("cStatus");
+      const d = i18n[currentLang];
+
+      const name = document.getElementById("cName").value.trim();
+      const contact = document.getElementById("cContact").value.trim();
+      const department = document.getElementById("cDept").value.trim();
+      const track = document.getElementById("cTrack").value;
+
+      if (!name || !contact || !department) {
+        status.className = "status-msg err";
+        status.textContent = d.reqMsg;
+        return;
+      }
+
+      btn.disabled = true;
+      status.className = "status-msg";
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: "New CINEPIX Club Application",
+            from_name: "CINEPIX Club Portal",
+            club: "CINEPIX Club",
+            name,
+            contact,
+            department,
+            preferred_track: track
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          status.className = "status-msg ok";
+          status.textContent = d.okMsg;
+          e.target.reset();
+        } else {
+          throw new Error();
+        }
+      } catch {
+        status.className = "status-msg err";
+        status.textContent = d.errMsg;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
